@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+}
+
+@layer base {
+  :root {
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+
+    --primary: 0 0% 14%; /*Color:  #242424*/
+    --primary-foreground: 175 14 83%; /*Color:  #CEDAD9*/
+
+    --secondary: 215 25% 27%; /*Color: #2C3738*/
+    --secondary-foreground: 175 14 83%; /*Color:  #CEDAD9*/
+
+    --accent: 237 100% 70%; /*Color: #646cff -- purple*/
+    --accent-foreground: 175 14 83%; /*Color:  #CEDAD9*/
+  }
+
+  #root {
+    @apply flex flex-col items-center justify-center w-full min-h-screen;
+  }
+
+  body {
+    @apply flex items-center min-h-screen min-w-full;
+    @apply bg-primary text-white;
+  }
+
+  h1 {
+    @apply text-[3.2em] leading-[1.1];
+  }
+
+  input {
+    @apply w-full rounded-lg border-2 px-4 py-3 
+           text-lg transition-all outline-none;
+  }
+
+  input:hover {
+    @apply border-accent;
+  }
+
+  input:focus {
+    @apply border-accent;
+  }
+
+  button {
+    @apply cursor-pointer rounded-lg bg-secondary hover:bg-[#475569];
+    font-family: inherit;
+  }
+}
+@layer components {
+}
